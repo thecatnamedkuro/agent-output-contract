@@ -1,0 +1,12 @@
+{
+  "required_files": ["README.md", "pyproject.toml"],
+  "forbidden_paths": [".env", "secrets/**"],
+  "json_files": [],
+  "files": {
+    "README.md": {
+      "contains": ["## Install", "## Usage"],
+      "markdown_headings": ["Install", "Usage"],
+      "max_bytes": 20000
+    }
+  }
+}

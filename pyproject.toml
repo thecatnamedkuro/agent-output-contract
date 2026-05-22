@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-output-contract"
+version = "0.1.0"
+description = "Local-first CLI for validating AI coding-agent deliverables against simple file contracts."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{name = "Kuro", email = "thecatnamedkuro@gmail.com"}]
+keywords = ["ai-agents", "cli", "ci", "developer-tools", "validation"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+agent-output-contract = "agent_output_contract.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+yaml = ["PyYAML>=6"]
+
+[project.urls]
+Homepage = "https://github.com/thecatnamedkuro/agent-output-contract"
+Repository = "https://github.com/thecatnamedkuro/agent-output-contract"
+Issues = "https://github.com/thecatnamedkuro/agent-output-contract/issues"
