@@ -81,6 +81,17 @@ YAML is supported when Python has `PyYAML` installed. JSON contracts work everyw
     agent-output-contract check --contract agent-output-contract.yml --root .
 ```
 
+This repository also ships a GitHub Actions workflow that runs tests, the documented JSON-contract smoke check, and a package build on pushes and pull requests.
+
+## Development
+
+```bash
+python -m pip install -e '.[test,yaml]' build
+python -m pytest
+agent-output-contract check --contract examples/agent-output-contract.json --root .
+python -m build --sdist --wheel
+```
+
 ## Commercial angle
 
 The open-source CLI is intentionally local and boring. A hosted version could later collect contract pass/fail history across teams, expose reusable policy packs for common agent workflows, and provide PR annotations.
