@@ -122,6 +122,18 @@ def validate(contract: dict[str, Any], root: Path) -> list[Failure]:
             for needle in checks.get("not_contains", []) or []:
                 if str(needle) in text:
                     failures.append(Failure("not_contains", f"{rel} contains forbidden text {needle!r}"))
+            for pattern_text in checks.get("regex_contains", []) or []:
+                try:
+                    if not re.search(str(pattern_text), text, flags=re.MULTILINE):
+                        failures.append(Failure("regex_contains", f"{rel} does not match regex {pattern_text!r}"))
+                except re.error as exc:
+                    failures.append(Failure("regex_contains", f"{rel} has invalid required regex {pattern_text!r}: {exc}"))
+            for pattern_text in checks.get("not_regex_contains", []) or []:
+                try:
+                    if re.search(str(pattern_text), text, flags=re.MULTILINE):
+                        failures.append(Failure("not_regex_contains", f"{rel} matches forbidden regex {pattern_text!r}"))
+                except re.error as exc:
+                    failures.append(Failure("not_regex_contains", f"{rel} has invalid forbidden regex {pattern_text!r}: {exc}"))
             required_headings = set(str(h) for h in (checks.get("markdown_headings", []) or []))
             if required_headings:
                 actual = markdown_heading_titles(text)

@@ -6,7 +6,7 @@ Use it as a lightweight acceptance gate after an agent run: assert required file
 
 ## Why
 
-AI coding agents often finish with a confident summary even when a README, test, migration, changelog, or generated artifact is missing. `agent-output-contract` lets you keep a small YAML or JSON contract next to the task and fail fast in CI or a local hook when the output does not match.
+AI coding agents often finish with a confident summary even when a README, test, migration, changelog, or generated artifact is missing. `agent-output-contract` lets you keep a small YAML or JSON contract next to the task and fail fast in CI or a local hook when the output does not match. Regex checks are useful for precise handoff requirements, such as requiring a semantic version line or forbidding known placeholder phrases.
 
 ## Install
 
@@ -40,6 +40,10 @@ files:
   pyproject.toml:
     contains:
       - "[project]"
+    regex_contains:
+      - "^version = \"[0-9]+\\.[0-9]+\\.[0-9]+\""
+    not_regex_contains:
+      - "^DRAFT ONLY$"
 
 json_files:
   - package.json
@@ -66,6 +70,8 @@ Top-level fields:
 - `files`: mapping of path/glob to per-file checks:
   - `contains`: strings that must appear in each matched file.
   - `not_contains`: strings that must not appear in each matched file.
+  - `regex_contains`: Python regular expressions that must match each file (multiline mode).
+  - `not_regex_contains`: Python regular expressions that must not match each file (multiline mode).
   - `markdown_headings`: Markdown heading titles that must appear (case-sensitive, heading level ignored).
   - `max_bytes`: maximum allowed file size in bytes.
 - `json_files`: list of JSON files/globs that must parse.

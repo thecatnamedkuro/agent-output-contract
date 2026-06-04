@@ -5,6 +5,8 @@
   "files": {
     "README.md": {
       "contains": ["## Install", "## Usage"],
+      "regex_contains": ["^## Usage$"],
+      "not_regex_contains": ["^DRAFT ONLY$"],
       "markdown_headings": ["Install", "Usage"],
       "max_bytes": 20000
     }
